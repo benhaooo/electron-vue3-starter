@@ -138,7 +138,7 @@ export function capitalize(str: string): string {
  * Convert camelCase to kebab-case
  */
 export function camelToKebab(str: string): string {
-  return str.replace(/([a-z0-9]|(?=[A-Z]))([A-Z])/g, '$1-$2').toLowerCase()
+  return str.replace(/[A-Z]/g, '-$&').toLowerCase()
 }
 
 /**
@@ -163,14 +163,12 @@ export async function retry<T>(
   maxAttempts: number = 3,
   baseDelay: number = 1000,
 ): Promise<T> {
-  let lastError: Error
-
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await fn()
     }
     catch (error) {
-      lastError = error instanceof Error ? error : new Error(String(error))
+      const lastError = error instanceof Error ? error : new Error(String(error))
 
       if (attempt === maxAttempts) {
         throw lastError
@@ -181,5 +179,5 @@ export async function retry<T>(
     }
   }
 
-  throw lastError!
+  throw new RangeError('maxAttempts must be a positive integer')
 }

@@ -19,7 +19,7 @@ services:
       dockerfile: Dockerfile.linux # 只覆盖特定的dockerfile
     volumes:
       - ${OUTPUT_DIR_LINUX}:/release # 移除./前缀以支持绝对路径
-  
+
   # Windows构建服务
   build-windows:
     image: electron-builder:win # 为镜像指定一个清晰的名称
@@ -28,7 +28,7 @@ services:
       dockerfile: Dockerfile.win # 只覆盖特定的dockerfile
     volumes:
       - ${OUTPUT_DIR_WIN}:/release # 移除./前缀以支持绝对路径
-  
+
   # macOS构建服务 (注意：生成的是未签名版本)
   build-mac:
     image: electron-builder:mac # 为镜像指定一个清晰的名称
@@ -37,7 +37,7 @@ services:
       dockerfile: Dockerfile.mac # 只覆盖特定的dockerfile
     volumes:
       - ${OUTPUT_DIR_MAC}:/release # 移除./前缀以支持绝对路径
-      
+
   # 构建所有平台应用
   build-all:
     depends_on:
@@ -45,4 +45,4 @@ services:
       - build-windows
       - build-mac
     image: alpine:latest
-    command: echo "所有平台构建完成！" 
+    command: echo "所有平台构建完成！"

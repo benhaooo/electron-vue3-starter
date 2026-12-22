@@ -79,13 +79,13 @@ onUnmounted(() => {
             </div>
             <div class="flex space-x-4">
               <router-link
-                v-for="route in navigationRoutes"
-                :key="route.path"
-                :to="route.path"
+                v-for="navRoute in navigationRoutes"
+                :key="navRoute.path"
+                :to="navRoute.path"
                 class="nav-link"
-                :class="isActiveRoute(route.path) ? 'nav-link-active' : ''"
+                :class="isActiveRoute(navRoute.path) ? 'nav-link-active' : ''"
               >
-                {{ route.name }}
+                {{ navRoute.name }}
               </router-link>
             </div>
           </div>

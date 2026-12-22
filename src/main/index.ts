@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 import process from 'node:process'
-import { electronApp, is, optimizer } from '@electron-toolkit/utils'
+import { electronApp, is } from '@electron-toolkit/utils'
 import { attachTitlebarToWindow, setupTitlebar } from 'custom-electron-titlebar/main'
 import { app, BrowserWindow, shell } from 'electron'
 import { removeIpcHandlers, setupIpcHandlers } from './ipcHandlers'
@@ -108,4 +108,4 @@ class ElectronApp {
 }
 
 // Create the application instance
-new ElectronApp()
+void new ElectronApp()

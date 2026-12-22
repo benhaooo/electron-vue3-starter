@@ -1,3 +1,4 @@
+import process from 'node:process'
 import { app, BrowserWindow, Menu, shell } from 'electron'
 
 export function createMenu(): void {
@@ -10,7 +11,6 @@ export function createMenu(): void {
           accelerator: 'CmdOrCtrl+N',
           click: () => {
             // Handle new file
-            console.log('New file')
           },
         },
         {
@@ -18,7 +18,6 @@ export function createMenu(): void {
           accelerator: 'CmdOrCtrl+O',
           click: () => {
             // Handle open file
-            console.log('Open file')
           },
         },
         { type: 'separator' },
